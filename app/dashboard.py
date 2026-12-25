@@ -612,13 +612,12 @@ DASHBOARD_HTML = """<!DOCTYPE html>
 
     
     setTimeout(() => {
-      ["notes-list", "content"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el && el.textContent.includes("جارٍ تحميل")) {
-          el.innerHTML = "<div class='err'>تأخر التحميل — اضغط تحديث التقرير</div>";
-        }
-      });
-    }, 5000);
+  document.querySelectorAll("*").forEach(el => {
+    if (el.children.length === 0 && /جار.?تحميل|جار تحميل/u.test(el.textContent || "")) {
+      el.textContent = "تعذر تحميل البيانات — اضغط تحديث التقرير";
+    }
+  });
+}, 6000);
     loadAll();
   </script>
 </body>
